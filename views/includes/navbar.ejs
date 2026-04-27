@@ -1,0 +1,94 @@
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass"></i>
+    </a>
+
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+      <!-- Left Links -->
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+
+      <!-- 🔍 Center Search Bar -->
+      <form class="d-flex mx-auto search-form" role="search" method="GET" action="/listings">
+        <input 
+          class="form-control search-input me-2" 
+          type="search" 
+          name="search" 
+          placeholder="Search stays"
+          value="<%= typeof search !== 'undefined' ? search : '' %>"
+        >
+        <button class="search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+
+      <!-- Right Links -->
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Add new Listing</a>
+
+        <% if(!currUser) { %>
+          <a class="nav-link" href="/signup"><b>SignUp</b></a>
+          <a class="nav-link" href="/login"><b>Login</b></a>
+        <% } %>
+
+        <% if(currUser) { %>
+          <a class="nav-link" href="/logout">Logout</a>
+        <% } %>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- 🔥 Search Bar Styling -->
+<style>
+  .search-form {
+    max-width: 300px;
+    width: 100%;
+  }
+
+  .search-input {
+    border-radius: 50px;
+    padding: 6px 14px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    transition: all 0.2s ease;
+  }
+
+  .search-input:focus {
+    border-color: #ff385c;
+    box-shadow: 0 0 0 0.15rem rgba(255, 56, 92, 0.2);
+  }
+
+  .search-btn {
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background-color: #ff385c;
+    color: white;
+    border: none;
+  }
+
+  .search-btn:hover {
+    background-color: #e03150;
+  }
+
+  /* 📱 Mobile tweak */
+  @media (max-width: 768px) {
+    .search-form {
+      margin: 10px 0;
+      max-width: 100%;
+    }
+  }
+</style>

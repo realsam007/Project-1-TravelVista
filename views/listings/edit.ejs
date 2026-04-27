@@ -1,0 +1,79 @@
+<% layout("/layouts/boilerplate") %>
+
+    <div class="row mt-3">
+
+        <div class="col-8 offset-2">
+
+
+            <h3>Edit the Listing</h3>
+            <form method="post" action="/listings/<%= listing._id%>?_method=PUT" class="needs-validation" novalidate
+                enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title</label>
+                    <input name="listing[title]" placeholder="Enter Title" type="text" value="<%=listing.title%>"
+                        class="form-control" required>
+                    <div class="valid-feedback">Looks Good !</div>
+                    <div class="invalid-feedback">Enter a Title!</div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="listing[description]" placeholder="Enter Description" class="form-control"
+                        required><%=listing.description%></textarea>
+                    <div class="valid-feedback">Looks Good !</div>
+                    <div class="invalid-feedback">Please Enter some Description!</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Original Listing Image</label><br>
+                    <img src="<%= listing.image.url %>" alt="Listing Image" class="img-thumbnail preview-img">
+                </div>
+
+
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload new Image </label>
+                    <input name="listing[image]" placeholder="Enter Image Link" type="file" class="form-control"
+                        required>
+
+                </div>
+
+
+                <div class="row">
+                    <div class="mb-3 col-md-4">
+                        <label for="price" class="form-label">Price</label>
+                        <input name="listing[price]" type="number" placeholder="Enter price" value="<%=listing.price%>"
+                            class="form-control" required>
+                        <div class="valid-feedback">Great!</div>
+                        <div class="invalid-feedback">Enter valid Price in number!</div>
+                    </div>
+
+
+
+                    <div class="mb-3 col-md-8">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" placeholder="Enter Country" type="text"
+                            value="<%=listing.country%>" class="form-control" required>
+                        <div class="valid-feedback">Looks Good !</div>
+                        <div class="invalid-feedback">Enter a Country Name!</div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="listing[location]" placeholder="Enter Location" type="text"
+                        value="<%=listing.location%>" class="form-control" required>
+                    <div class="valid-feedback">Looks Good!</div>
+                    <div class="invalid-feedback">Please enter a Location !</div>
+                </div>
+
+
+                <button class="btn mt-3 btn-dark edit-btn">Edit</button>
+            </form>
+
+        </div>
+    </div>
